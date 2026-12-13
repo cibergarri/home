@@ -1,7 +1,14 @@
 import { act, fireEvent, screen } from '@testing-library/react';
 
 import { renderWithProviders } from '@/test-utils';
+import writeNumbers from '../exercises/english/class-notes/numbers';
+import { readWord } from '../handwriting';
 import WordGame, { answerIn, plain } from '.';
+
+jest.mock('../handwriting', () => ({
+  loadNet: jest.fn(() => Promise.resolve('net')),
+  readWord: jest.fn(),
+}));
 
 const exercise = {
   instructions: 'Find the word.',
@@ -76,5 +83,53 @@ describe('WordGame', () => {
     act(() => ear.onresult({ results: [[{ transcript: 'Complicado' }]] }));
     act(() => ear.onend());
     expect(screen.getByText('✓ complicado')).toBeInTheDocument();
+  });
+
+  describe('written by hand, with no clues', () => {
+    beforeAll(() => {
+      window.PointerEvent ??= class PointerEvent extends MouseEvent {
+        constructor(kind, init = {}) {
+          super(kind, init);
+          this.pointerId = init.pointerId;
+        }
+      };
+      HTMLCanvasElement.prototype.getContext = () => ({
+        setTransform: jest.fn(), beginPath: jest.fn(), moveTo: jest.fn(), lineTo: jest.fn(), stroke: jest.fn(),
+      });
+    });
+
+    const writeWord = async (word) => {
+      readWord.mockReturnValueOnce({ text: word });
+      const pad = screen.getByRole('img', { name: 'Write the whole word here' });
+      fireEvent.pointerDown(pad, { pointerId: 1, clientX: 10, clientY: 10 });
+      fireEvent.pointerMove(pad, { pointerId: 1, clientX: 20, clientY: 60 });
+      fireEvent.pointerUp(pad, { pointerId: 1 });
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check' })));
+    };
+
+    it('asks for every number from 1 to 20, the whole word', () => {
+      expect(writeNumbers.questions.map(({ prompt }) => prompt)).toEqual(Array.from({ length: 20 }, (_, i) => String(i + 1)));
+      expect(writeNumbers.questions[19].answers).toEqual(['twenty']);
+    });
+
+    it('reads the whole word written, with nothing to hear and no first letter', async () => {
+      renderWithProviders(<WordGame exercise={writeNumbers} />);
+      expect(screen.queryByRole('button', { name: /listen/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+      await writeWord('on');
+      expect(screen.getByText('“on” isn’t it. Try again!')).toBeInTheDocument();
+      expect(screen.getByText('Write the letters apart, not joined up.')).toBeInTheDocument();
+      expect(screen.queryByText(/Clue/)).not.toBeInTheDocument();
+      await writeWord('one');
+      expect(screen.getByText('✓ one')).toBeInTheDocument();
+      expect(readWord).toHaveBeenLastCalledWith('net', expect.any(Array), 'one');
+    });
+
+    it('can type the word with the keyboard instead', () => {
+      renderWithProviders(<WordGame exercise={writeNumbers} />);
+      fireEvent.click(screen.getByRole('button', { name: '⌨️ Use the keyboard' }));
+      type('One');
+      expect(screen.getByText('✓ one')).toBeInTheDocument();
+    });
   });
 });

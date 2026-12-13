@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 import {
-  splitDigits, toPixels, classify, unpack, readNumber, readLetter,
+  splitDigits, toPixels, classify, unpack, readNumber, readLetter, readWord,
 } from './handwriting';
 
 const load = name => unpack(JSON.parse(fs.readFileSync(path.join(process.cwd(), `public/study-corner/handwriting/${name}.json`), 'utf8')));
@@ -80,6 +80,16 @@ describe('handwriting', () => {
     Object.entries(LETTERS).forEach(([letter, strokes]) => {
       expect(readLetter(letterNet, strokes).text).toBe(letter);
     });
+  });
+
+  it('reads a word written with the letters apart, as the word expected where it can', () => {
+    const spell = word => [...word].flatMap((letter, i) => LETTERS[letter]
+      .map(stroke => stroke.map(([x, y]) => [x + i * 80, y])));
+    expect(readWord(letterNet, spell('ten'), 'ten').text).toBe('ten');
+    expect(readWord(letterNet, spell('two'), 'two').text).toBe('two');
+    expect(readWord(letterNet, spell('one'), 'one').text).toBe('one');
+    expect(readWord(letterNet, spell('tow'), 'two').text).not.toBe('two');
+    expect(readWord(letterNet, spell('on'), 'one').text).toBe('on');
   });
 
   it('reads numbers written with strokes', () => {

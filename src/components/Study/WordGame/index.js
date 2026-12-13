@@ -9,6 +9,8 @@ import { useStrings } from '../language';
 import {
   SpeakerIcon, WellDone, QuestionNav, useSlips, practiseItems, pickSome,
 } from '../game';
+import WritingPad from '../WritingPad';
+import { Answering, Switch } from '../NumberGame/style';
 import { Instructions } from '../LabelMap/style';
 import {
   Card, Body, Question, SmallSpeaker, Next,
@@ -45,9 +47,14 @@ const useCanListen = () => useSyncExternalStore(never, () => Boolean(recognition
 // is heard, as soon as it is heard. Capitals and accents do not matter, but the word is shown
 // spelt right once found. A first wrong word gives a clue (the first letter), a second one shows
 // an answer. With `draw`, only that many of the questions, picked at random each time. At the end,
-// the mistakes can be looked at again, and those questions played again on their own.
+// the mistakes can be looked at again, and those questions played again on their own. With `write:
+// true`, the word is written by hand, the whole of it, or typed. With `clues: false`, there is no
+// first letter, nothing to hear and no saying it.
 export default function WordGame({ exercise }) {
-  const { instructions, questions, draw } = exercise;
+  const {
+    instructions, questions, draw, write = false, clues = true,
+  } = exercise;
+  const [writing, setWriting] = useState(write);
   const text = useStrings();
   const canListen = useCanListen();
   const [index, setIndex] = useState(0);
@@ -75,7 +82,7 @@ export default function WordGame({ exercise }) {
   const question = questions[order[index]];
   const solved = Boolean(found);
 
-  const tryWord = (heard, said) => {
+  const tryWord = (heard, said, hint = null) => {
     const answer = answerIn(heard, question.answers);
     if (answer) {
       const others = question.answers.filter(other => other !== answer).slice(0, 3);
@@ -96,7 +103,7 @@ export default function WordGame({ exercise }) {
       speak(question.answers[0], text.lang);
       return;
     }
-    setNote({ kind: 'wrong', text: text.notThisWord(said), more: text.startsWith(question.answers[0][0]) });
+    setNote({ kind: 'wrong', text: text.notThisWord(said), more: clues ? text.startsWith(question.answers[0][0]) : hint });
   };
 
   const check = (event) => {
@@ -107,6 +114,13 @@ export default function WordGame({ exercise }) {
       return;
     }
     tryWord(typed, typed.trim());
+  };
+
+  // A word written by hand: written joined up, it reads as fewer letters, and so it is said.
+  const written = (word) => {
+    setTyped(word);
+    const expected = question.answers[0];
+    tryWord(word, word, word.length < expected.length ? text.lettersApart : null);
   };
 
   const listen = () => {
@@ -178,10 +192,27 @@ export default function WordGame({ exercise }) {
         <Body>
           <Question>
             <p>{question.prompt}</p>
-            <SmallSpeaker type="button" onClick={() => speak(question.say ?? question.prompt, text.lang)} aria-label={text.listenToQuestion}>
-              <SpeakerIcon />
-            </SmallSpeaker>
+            {clues && (
+              <SmallSpeaker type="button" onClick={() => speak(question.say ?? question.prompt, text.lang)} aria-label={text.listenToQuestion}>
+                <SpeakerIcon />
+              </SmallSpeaker>
+            )}
           </Question>
+          {writing && !solved && (
+            <Answering>
+              <WritingPad
+                key={index}
+                kind="word"
+                expected={plain(question.answers[0])}
+                placeholder={text.writeWord}
+                onRead={written}
+                onEmpty={() => setNote({ kind: 'hint', text: text.writeWordFirst })}
+                onFail={() => setNote({ kind: 'hint', text: text.cannotRead })}
+              />
+              <Switch type="button" onClick={() => setWriting(false)}>{text.useKeyboard}</Switch>
+            </Answering>
+          )}
+          {!writing && (
           <Answer onSubmit={check}>
             <Field
               key={`${index}-${tries}`}
@@ -197,12 +228,16 @@ export default function WordGame({ exercise }) {
               $state={state}
             />
             <Check type="submit" disabled={solved}>{text.check}</Check>
-            {canListen && (
+            {canListen && clues && (
               <Mic type="button" onClick={listen} disabled={solved} $listening={listening} aria-label={listening ? text.stopListening : undefined}>
                 {listening ? text.listening : text.sayIt}
               </Mic>
             )}
           </Answer>
+          )}
+          {!writing && write && !solved && (
+            <Switch type="button" onClick={() => setWriting(true)}>{text.useHand}</Switch>
+          )}
           <div aria-live="polite">
             {note && (
               <Note $kind={note.kind}>

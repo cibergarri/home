@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useStrings } from '../language';
-import { loadNet, readNumber, readLetter } from '../handwriting';
+import {
+  loadNet, readNumber, readLetter, readWord,
+} from '../handwriting';
 import {
   Pad, Paper, Canvas, Placeholder, Buttons, Clear, Read,
 } from './style';
@@ -24,11 +26,12 @@ const paint = (context, points) => {
 };
 
 // A lined strip to write a number on with a finger or a pencil, in place of the number keys, or a
-// letter (`kind="letters"`). On ✓ what is written is read and handed to `onRead` as a string of
-// digits, or one lowercase letter, and the strip is cleared for the next try. If the reader cannot
+// letter (`kind="letters"`), or a word (`kind="word"`, read as the `expected` word where it could
+// be). On ✓ what is written is read and handed to `onRead` as a string of digits, one lowercase
+// letter or a lowercase word, and the strip is cleared for the next try. If the reader cannot
 // be loaded (offline the first time), `onFail` is called and the writing is kept.
 export default function WritingPad({
-  onRead, onEmpty, onFail, disabled, kind = 'digits', placeholder,
+  onRead, onEmpty, onFail, disabled, kind = 'digits', placeholder, expected,
 }) {
   const text = useStrings();
   const [strokes, setStrokes] = useState([]);
@@ -91,8 +94,9 @@ export default function WritingPad({
     }
     setReading(true);
     try {
-      const net = await loadNet(kind);
-      onRead((kind === 'letters' ? readLetter : readNumber)(net, strokes).text);
+      const net = await loadNet(kind === 'digits' ? 'digits' : 'letters');
+      const readers = { digits: readNumber, letters: readLetter, word: readWord };
+      onRead(readers[kind](net, strokes, expected).text);
       setStrokes([]);
     } catch {
       onFail?.();
@@ -102,7 +106,7 @@ export default function WritingPad({
   };
 
   return (
-    <Pad $narrow={kind === 'letters'}>
+    <Pad $width={{ letters: 260, word: 560 }[kind] ?? 380}>
       <Paper>
         {strokes.length === 0 && <Placeholder aria-hidden="true">{placeholder ?? text.writeHere}</Placeholder>}
         <Canvas

@@ -1,4 +1,4 @@
-// Reading a number, or a letter, written by hand. The writing comes as strokes, lists of [x, y]
+// Reading a number, a letter or a word, written by hand. The writing comes as strokes, lists of [x, y]
 // points; a number is split into digits. Each digit or letter is drawn small and centred as in the
 // collection of handwriting its network was trained on, and read by that small neural network
 // (public/study-corner/handwriting): digits from MNIST, lowercase and capital letters from EMNIST.
@@ -25,7 +25,7 @@ const boundsOf = (strokes) => {
   };
 };
 
-// The strokes of each digit, from left to right. A stroke joins the digit before it when it mostly
+// The strokes of each digit (or letter), from left to right. A stroke joins the digit before it when it mostly
 // overlaps it from side to side (the bar of a 4 or a 7), or when it is a thin stroke that touches it
 // (the flag and the line of a 1); a gap starts the next digit.
 export const splitDigits = (strokes) => {
@@ -191,6 +191,23 @@ export const readNumber = (net, strokes) => {
 
 // The letter written, all its strokes together, in lowercase.
 export const readLetter = (net, strokes) => readOne(net, strokes, MODELS.letters);
+
+// A word written with the letters apart, split into letters as a number is into digits. Each letter
+// is read as the letter `expected` there when the network finds it likely enough (3 in 100): it can
+// mix up letters that look alike, a, d and q, n and h; a word misspelt still reads wrong. Joined-up
+// writing comes out as fewer letters, and so not as the word.
+export const readWord = (net, strokes, expected = '') => {
+  const letters = splitDigits(strokes);
+  const fits = letters.length === expected.length;
+  const labels = MODELS.letters.labels;
+  const read = letters.map((letter, i) => {
+    const chances = classify(net, toPixels(letter, MODELS.letters));
+    const wanted = fits ? labels.indexOf(expected[i]) : -1;
+    if (wanted >= 0 && chances[wanted] >= 0.03) return expected[i];
+    return labels[chances.indexOf(Math.max(...chances))];
+  });
+  return { text: read.join('') };
+};
 
 const loading = {};
 

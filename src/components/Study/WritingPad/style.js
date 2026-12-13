@@ -6,7 +6,7 @@ export const Pad = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: ${({ $narrow }) => ($narrow ? '260px' : '380px')};
+  width: ${({ $width }) => $width}px;
   max-width: 100%;
 `;
 
