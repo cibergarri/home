@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.45.0](https://github.com/cibergarri/home/compare/v1.44.0...v1.45.0) (2026-12-13)
+
+
+### Features
+
+* **study-corner:** add an English class notes exercise to write the numbers 1 to 20 ([906f5ab](https://github.com/cibergarri/home/commit/906f5ab4b2932949a665e5e453b6e4946c4f5dde))
+
 # [1.44.0](https://github.com/cibergarri/home/compare/v1.43.0...v1.44.0) (2026-11-26)
 
 
