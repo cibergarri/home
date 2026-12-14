@@ -68,3 +68,58 @@ Photos for the Spanish explanations in /julia, from Wikimedia Commons, resized. 
 - `local-council.jpg` (local council): Diario de Madrid, CC BY 4.0, https://commons.wikimedia.org/wiki/File:El_Pleno_aprueba_el_Presupuesto_General_del_Ayuntamiento_2018_03.jpg
 - `municipality.jpg` (municipality): LBM1948, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Burgos,_vistas_generales_5.jpg
 - `local-services.jpg` (local services): Jardoz, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bicibur.jpg
+- `raw-material.jpg` (raw material): Alan Hughes, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Log_pile_-_geograph.org.uk_-_6177540.jpg
+- `jobs-in-nature.jpg` (jobs in nature): Challiyan, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E0%B4%9E%E0%B4%BE%E0%B4%B1%E0%B5%81%E0%B4%A8%E0%B4%9F%E0%B5%80%E0%B5%BD.jpg
+- `crop-farming.jpg` (crop farming): Nick Pitsas (CSIRO), CC BY 3.0, https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_7137_Vegetable_crop.jpg
+- `livestock-farming.jpg` (livestock farming): A-wiki-guest-user, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ambewela_farm_(New_Zealand_Farm).jpg
+- `fishing.jpg` (fishing): Wilfredor, CC0, https://commons.wikimedia.org/wiki/File:Fishermen_hauling_a_seine_net_from_boat_Delicioso_at_El_Guamache,_Margarita_Island,_Venezuela.jpg
+- `mining.jpg` (mining): AnonymousEditor95, CC BY 4.0, https://commons.wikimedia.org/wiki/File:San_Rafael_Rock_Quarry_viewed_from_above.jpg
+- `farmer.jpg` (farmer): Jakub Hałun, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rolnicy_nad_Jeziorem_Inle_w_Mjanmie,_20160806_8493.jpg
+- `fisherman.jpg` (fisherman): Jakub Hałun, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20160805_-_Inle_Lake,_Myanmar_-_8453_DxO.jpg
+- `miner.jpg` (miner): Biswarup Ganguly, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Coal_Miner_1958.JPG
+- `jobs-in-manufacturing.jpg` (jobs in manufacturing): Steve Jurvetson, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Electronics_factory_in_Shenzhen.jpg
+- `manufactured-product.jpg` (manufactured product): SIAU 387 Wsoamllpai, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HK_SKD_TKO_%E6%97%A5%E5%87%BA%E5%BA%B7%E5%9F%8E_Lohas_Park_shopping_mall_%E8%B6%85%E5%B8%82_Fresh_Supermarket_olive_oil_bottles_February_2022_Px3.jpg
+- `workshop.jpg` (workshop): Christoph Braun, CC0, https://commons.wikimedia.org/wiki/File:Werkstatt_eines_Schiffszimmerers_im_Altonaer_Museum_IMG_5128_edit.jpg
+- `factory.jpg` (factory): Christian A. Schröder, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Continental_AG_tire_factory_Mittellandkanal_Stoecken_Hannover_Germany_02.jpg
+- `craftworker.jpg` (craftworker): TsadickMelehoff, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lions_by_Alexander_Grabovetskiy.jpg
+- `factory-worker.jpg` (factory worker): Amarjit Chandan, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Machine_Tools_Factory_Workers_Amritsar.jpg
+- `potter.jpg` (potter): Adelbayoumi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%D8%AE%D8%B2%D8%A7%D9%81.jpg
+- `jobs-in-services.jpg` (jobs in services): Tomwsulcer, CC0, https://commons.wikimedia.org/wiki/File:Woman_at_counter_at_Ahrres_Coffee_Roastery_in_Summit_NJ.jpg
+- `tourism.jpg` (tourism): Juanedc, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sagrada_Familia_(8171681331).jpg
+- `doctor.jpg` (doctor): Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Female_doctor_listens_to_the_patient_using_a_stethoscope_closeup.jpg
+- `dentist.jpg` (dentist): UCLA School of Dentistry, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Pediatric_Dentistry_Clinic_at_the_UCLA_Venice_Dental_Center.jpg
+- `vet.jpg` (vet): Nenad Stojkovic, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg
+- `firefighter.jpg` (firefighter): Roland Dobbins, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Thai_fire_engine_and_firefighters_during_2010_Thai_political_protests.jpg
+- `teacher.jpg` (teacher): Tamandani-Lungu, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:African_teacher_teaching_under_a_tree.jpg
+- `bus-driver.jpg` (bus driver): Rasheedhrasheed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dereva_wa_basi.jpg
+- `taxi-driver.jpg` (taxi driver): Kenyh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Skoda_Octavia_taxi_Madrid_3859.JPG
+- `tourist-guide.jpg` (tourist guide): Anthony O'Neil, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tour_guide_-_geograph.org.uk_-_8318296.jpg
+- `forest-ranger.jpg` (forest ranger): Library of Congress Life, CC0, https://commons.wikimedia.org/wiki/File:National_Park_Service_Ranger_Catherine_Burleaud_writes_at_a_table_in_Mount_Rainier_National_Park_on_June_21,_2024.jpg
+- `trade.jpg` (trade): Timothy A. Gonsalves, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Provision_Shop_Riangdo_South_West_Khasi_Oct24_A7CR_04231.jpg
+- `shop-assistant.jpg` (shop assistant): Tessa Bury, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Cashier_handing_receipt.jpg
+- `consumer.jpg` (consumer): RG72, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Superbazaro_Magnit_en_Tjumeno_02.jpg
+- `customer.jpg` (customer): Zerohund, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Munich_weekly_market_at_Mangfallplatz_-_Steingraber_mobile_bakery_customer.JPG
+- `e-commerce.jpg` (e-commerce): Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Business_professional_engages_in_online_shopping_from_home_workspace_while_using_credit_card.jpg
+- `market.jpg` (market): Diego Delso, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mercado_Central,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_115.JPG
+- `shopping-centre.jpg` (shopping centre): Anneli Salo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Forum_(shopping_centre)_interior_C_IMG_4758.jpg
+- `solid.jpg` (solid): Darren Hester, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Ice_cubes_openphoto.jpg
+- `liquid.jpg` (liquid): Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Person_pours_water_from_a_bottle_into_a_glass_in_a_kitchen.jpg
+- `gaseous.jpg` (gaseous): PedanticNarrativeController, CC0, https://commons.wikimedia.org/wiki/File:Coffee_steaming_in_a_mug.jpg
+- `ice.jpg` (ice): Matthew.kowal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bulbous_icicles_hang_from_a_branch_over_the_Scioto_River_in_Columbus,_Ohio_on_February_5th,_2022.jpg
+- `water-vapour.jpg` (water vapour): Brocken Inaglory, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Crepuscular_rays_over_the_steam_from_hot_spring.jpg
+- `sea.jpg` (sea): Jakub Hałun, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Sea_coast_in_Cascais,_Portugal,_20250606_1746_0379.jpg
+- `ocean.jpg` (ocean): Michael Gaylard, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Atlantic_Ocean_Waves_(54369360806).jpg
+- `salt-water.jpg` (salt water): Bellina 09, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gozo_Salt_Pans.jpg
+- `drinking-water.jpg` (drinking water): Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Filling_a_glass_with_water_in_a_kitchen_sink_closeup.jpg
+- `groundwater.jpg` (groundwater): Bernard Gagnon, CC0, https://commons.wikimedia.org/wiki/File:Water_well_in_Yangdong_Village.jpg
+- `pole.jpg` (pole): Jason Auch, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Adelie_Penguins_on_iceberg.jpg
+- `water-cycle.jpg` (water cycle): Maoileann, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rain_at_Sea-1149,_Tralee_Bay,_Co._Kerry,_Ireland.jpg
+- `atmosphere.jpg` (atmosphere): Alexander Gerst, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Atmosphere_-_2.jpg
+- `precipitation.jpg` (precipitation): Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Close-up_of_the_rain_drops_on_a_car_window._Car_in_a_blurry_background.jpg
+- `hail.jpg` (hail): Karel Štípek, CC0, https://commons.wikimedia.org/wiki/File:Kroupy.jpg
+- `hurricane.jpg` (hurricane): NASA Goddard Space Flight Center, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dramatic_Views_of_Hurricane_Florence_from_the_International_Space_Station_From_9_12_(42828604100).jpg
+- `thermometer.jpg` (thermometer): Levin Holtkamp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Au%C3%9Fenthermometer_Vorderseite.jpg
+- `rain-gauge.jpg` (rain gauge): katorisi, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Rain-gauge,amedas-katori-chiba,japan.JPG
+- `weather-vane.jpg` (weather vane): Bill Nicholls, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Weather_vane_on_the_roof_-_geograph.org.uk_-_1671446.jpg
+- `pollution.jpg` (pollution): Vasily Iakovlev, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Reftinsky_reservoir_of_Sverdlovsk_region.jpg
+- `recycle.jpg` (recycle): Acediscovery, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Recycling-bins-Benidorm.jpg
