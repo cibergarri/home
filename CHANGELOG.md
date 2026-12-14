@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.46.0](https://github.com/cibergarri/home/compare/v1.45.0...v1.46.0) (2026-12-14)
+
+
+### Features
+
+* **study-corner:** add Social Science units 3 and 4, with glossary photos ([3b6e1ad](https://github.com/cibergarri/home/commit/3b6e1ad9702c02534e6ad4fd79d07a5d8def1381))
+
 # [1.45.0](https://github.com/cibergarri/home/compare/v1.44.0...v1.45.0) (2026-12-13)
 
 
