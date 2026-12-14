@@ -13,6 +13,8 @@ import localCouncil from './exercises/social-science/unit-2/local-council';
 import streetMap from './exercises/social-science/unit-2/street-map';
 import reviewSocial2 from './exercises/social-science/unit-2/review';
 import diagramsSocial2 from './exercises/social-science/unit-2/diagrams';
+import socialUnit3 from './exercises/social-science/unit-3';
+import socialUnit4 from './exercises/social-science/unit-4';
 import daysOfTheWeek from './exercises/english/days-of-the-week';
 import placesAtSchool from './exercises/english/places-at-school';
 import wheres from './exercises/english/wheres';
@@ -129,6 +131,18 @@ export const ALL_SUBJECTS = [
         exercises: [
           villagesAndCities, livingTogether, roadSafety, localCouncil, streetMap, reviewSocial2, diagramsSocial2,
         ],
+      },
+      {
+        slug: 'unit-3',
+        title: 'Unit 3',
+        icon: '👩‍🔧',
+        exercises: socialUnit3,
+      },
+      {
+        slug: 'unit-4',
+        title: 'Unit 4',
+        icon: '💧',
+        exercises: socialUnit4,
       },
     ],
   },

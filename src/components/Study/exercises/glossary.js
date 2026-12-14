@@ -1,4 +1,7 @@
 import { RULES } from '../drawings/LivingTogether';
+import {
+  SunnyIntervals, Rainy, Stormy, Snowy, Foggy, Windy, Rainbow,
+} from '../drawings/Weather';
 
 // What the Social Science words mean, in Spanish and in a few words, for Julia to look up, most with
 // a real photo from Wikimedia Commons (see public/study-corner/photos/CREDITS.md) and some with a
@@ -403,6 +406,316 @@ export const GLOSSARY = {
   south: { es: 'sur', text: 'Hacia abajo en el mapa.' },
   east: { es: 'este', text: 'A la derecha en el mapa. Por ahí sale el sol.' },
   west: { es: 'oeste', text: 'A la izquierda en el mapa. Por ahí se pone el sol.' },
+  // Unit 3: jobs, and the shops.
+  'raw material': {
+    es: 'materia prima',
+    text: 'Lo que sacamos de la naturaleza para hacer otras cosas: la madera, la lana, el algodón…',
+    photo: { src: '/study-corner/photos/raw-material.jpg', credit: 'Alan Hughes, CC BY-SA 2.0' },
+  },
+  'jobs in nature': {
+    es: 'trabajos en la naturaleza',
+    text: 'Los que sacan alimentos y materias primas de la naturaleza.',
+    photo: { src: '/study-corner/photos/jobs-in-nature.jpg', credit: 'Challiyan, CC BY 3.0' },
+  },
+  'crop farming': {
+    es: 'agricultura',
+    text: 'Cultivar plantas para comer, flores, algodón…',
+    photo: { src: '/study-corner/photos/crop-farming.jpg', credit: 'Nick Pitsas (CSIRO), CC BY 3.0' },
+  },
+  'livestock farming': {
+    es: 'ganadería',
+    text: 'Criar animales, como vacas, cerdos, gallinas y ovejas.',
+    photo: { src: '/study-corner/photos/livestock-farming.jpg', credit: 'A-wiki-guest-user, CC BY-SA 4.0' },
+  },
+  fishing: {
+    es: 'pesca',
+    text: 'Sacar peces y marisco del mar o de los ríos.',
+    photo: { src: '/study-corner/photos/fishing.jpg', credit: 'Wilfredor, CC0' },
+  },
+  mining: {
+    es: 'minería',
+    text: 'Sacar rocas y minerales de la tierra, como el carbón y el granito.',
+    photo: { src: '/study-corner/photos/mining.jpg', credit: 'AnonymousEditor95, CC BY 4.0' },
+  },
+  farmer: {
+    es: 'agricultor · ganadero',
+    text: 'Cultiva plantas o cría animales.',
+    photo: { src: '/study-corner/photos/farmer.jpg', credit: 'Jakub Hałun, CC BY-SA 4.0' },
+  },
+  fisherman: {
+    es: 'pescador',
+    text: 'Trabaja pescando en el mar.',
+    photo: { src: '/study-corner/photos/fisherman.jpg', credit: 'Jakub Hałun, CC BY-SA 4.0' },
+  },
+  miner: {
+    es: 'minero',
+    text: 'Saca rocas y minerales de la tierra.',
+    photo: { src: '/study-corner/photos/miner.jpg', credit: 'Biswarup Ganguly, CC BY 3.0' },
+  },
+  'jobs in manufacturing': {
+    es: 'trabajos en la industria',
+    text: 'Los que transforman las materias primas en productos nuevos.',
+    photo: { src: '/study-corner/photos/jobs-in-manufacturing.jpg', credit: 'Steve Jurvetson, CC BY 2.0' },
+  },
+  'manufactured product': {
+    es: 'producto elaborado',
+    text: 'Algo hecho a partir de materias primas: una camiseta, un queso…',
+    photo: { src: '/study-corner/photos/manufactured-product.jpg', credit: 'SIAU 387 Wsoamllpai, CC BY-SA 4.0' },
+  },
+  workshop: {
+    es: 'taller',
+    text: 'Un sitio pequeño donde se hacen cosas a mano.',
+    photo: { src: '/study-corner/photos/workshop.jpg', credit: 'Christoph Braun, CC0' },
+  },
+  factory: {
+    es: 'fábrica',
+    text: 'Un sitio grande, con máquinas, donde trabaja mucha gente.',
+    photo: { src: '/study-corner/photos/factory.jpg', credit: 'Christian A. Schröder, CC BY-SA 4.0' },
+  },
+  craftworker: {
+    es: 'artesano · artesana',
+    text: 'Hace las cosas con sus manos, enteras, de principio a fin.',
+    photo: { src: '/study-corner/photos/craftworker.jpg', credit: 'TsadickMelehoff, CC BY-SA 4.0' },
+  },
+  'factory worker': {
+    es: 'obrero · obrera',
+    text: 'Trabaja en una fábrica y hace una sola tarea.',
+    photo: { src: '/study-corner/photos/factory-worker.jpg', credit: 'Amarjit Chandan, CC BY 4.0' },
+  },
+  potter: {
+    es: 'alfarero · alfarera',
+    text: 'Hace vasijas y platos de barro.',
+    photo: { src: '/study-corner/photos/potter.jpg', credit: 'Adelbayoumi, CC BY-SA 4.0' },
+  },
+  'jobs in services': {
+    es: 'trabajos en los servicios',
+    text: 'Los que ayudan o atienden a otras personas.',
+    photo: { src: '/study-corner/photos/jobs-in-services.jpg', credit: 'Tomwsulcer, CC0' },
+  },
+  health: {
+    es: 'salud, sanidad',
+    text: 'Los que nos cuidan cuando estamos enfermos: médicos, enfermeros…',
+    photo: { src: '/study-corner/photos/hospital.jpg', credit: 'Xnatedawgx, CC BY-SA 4.0' },
+  },
+  education: {
+    es: 'educación',
+    text: 'Los que enseñan: maestros y profesores.',
+    photo: { src: '/study-corner/photos/school.jpg', credit: 'Henri97, CC0' },
+  },
+  transport: {
+    es: 'transporte',
+    text: 'Los que llevan a personas y cosas de un sitio a otro.',
+    photo: { src: '/study-corner/photos/public-transport.jpg', credit: 'Eltitomac, CC0' },
+  },
+  tourism: {
+    es: 'turismo',
+    text: 'Los que atienden a las personas que viajan para conocer sitios.',
+    photo: { src: '/study-corner/photos/tourism.jpg', credit: 'Juanedc, CC BY 2.0' },
+  },
+  doctor: {
+    es: 'médico · médica',
+    text: 'Nos cura cuando estamos enfermos.',
+    photo: { src: '/study-corner/photos/doctor.jpg', credit: 'Shixart1985, CC BY 2.0' },
+  },
+  dentist: {
+    es: 'dentista',
+    text: 'Cuida nuestros dientes.',
+    photo: { src: '/study-corner/photos/dentist.jpg', credit: 'UCLA School of Dentistry, CC BY 3.0' },
+  },
+  vet: {
+    es: 'veterinario · veterinaria',
+    text: 'Cura a los animales.',
+    photo: { src: '/study-corner/photos/vet.jpg', credit: 'Nenad Stojkovic, CC BY 2.0' },
+  },
+  firefighter: {
+    es: 'bombero · bombera',
+    text: 'Apaga incendios y rescata a personas.',
+    photo: { src: '/study-corner/photos/firefighter.jpg', credit: 'Roland Dobbins, CC BY 2.0' },
+  },
+  teacher: {
+    es: 'maestro · maestra',
+    text: 'Enseña a los alumnos en el colegio.',
+    photo: { src: '/study-corner/photos/teacher.jpg', credit: 'Tamandani-Lungu, CC BY-SA 4.0' },
+  },
+  'bus driver': {
+    es: 'conductor de autobús',
+    text: 'Conduce el autobús.',
+    photo: { src: '/study-corner/photos/bus-driver.jpg', credit: 'Rasheedhrasheed, CC BY-SA 4.0' },
+  },
+  'taxi driver': {
+    es: 'taxista',
+    text: 'Conduce un taxi.',
+    photo: { src: '/study-corner/photos/taxi-driver.jpg', credit: 'Kenyh, CC BY-SA 3.0' },
+  },
+  'police officer': {
+    es: 'policía',
+    text: 'Cuida de que todos cumplamos las normas.',
+    photo: { src: '/study-corner/photos/police.jpg', credit: 'Torres05, CC BY-SA 4.0' },
+  },
+  'tourist guide': {
+    es: 'guía turístico',
+    text: 'Explica los monumentos de una ciudad a los turistas.',
+    photo: { src: '/study-corner/photos/tourist-guide.jpg', credit: 'Anthony O\'Neil, CC BY-SA 2.0' },
+  },
+  'forest ranger': {
+    es: 'agente forestal',
+    text: 'Cuida el bosque, sus animales y sus plantas.',
+    photo: { src: '/study-corner/photos/forest-ranger.jpg', credit: 'Library of Congress Life, CC0' },
+  },
+  trade: {
+    es: 'comercio',
+    text: 'Comprar y vender productos.',
+    photo: { src: '/study-corner/photos/trade.jpg', credit: 'Timothy A. Gonsalves, CC BY-SA 4.0' },
+  },
+  'shop assistant': {
+    es: 'dependiente · dependienta',
+    text: 'La persona que vende en una tienda.',
+    photo: { src: '/study-corner/photos/shop-assistant.jpg', credit: 'Tessa Bury, CC BY 4.0' },
+  },
+  consumer: {
+    es: 'consumidor · consumidora',
+    text: 'La persona que compra productos.',
+    photo: { src: '/study-corner/photos/consumer.jpg', credit: 'RG72, CC BY-SA 4.0' },
+  },
+  customer: {
+    es: 'cliente · clienta',
+    text: 'La persona que compra en una tienda.',
+    photo: { src: '/study-corner/photos/customer.jpg', credit: 'Zerohund, CC BY 2.5' },
+  },
+  'e-commerce': {
+    es: 'comercio electrónico',
+    text: 'Comprar por internet.',
+    photo: { src: '/study-corner/photos/e-commerce.jpg', credit: 'Shixart1985, CC BY 2.0' },
+  },
+  market: {
+    es: 'mercado',
+    text: 'Muchos puestos juntos que venden cosas distintas.',
+    photo: { src: '/study-corner/photos/market.jpg', credit: 'Diego Delso, CC BY-SA 3.0' },
+  },
+  'shopping centre': {
+    es: 'centro comercial',
+    text: 'Un edificio muy grande con muchas tiendas.',
+    photo: { src: '/study-corner/photos/shopping-centre.jpg', credit: 'Anneli Salo, CC BY-SA 4.0' },
+  },
+  // Unit 4: water, air and the weather.
+  solid: {
+    es: 'sólido',
+    text: 'Tiene una forma fija, como el hielo.',
+    photo: { src: '/study-corner/photos/solid.jpg', credit: 'Darren Hester, CC BY-SA 2.5' },
+  },
+  liquid: {
+    es: 'líquido',
+    text: 'No tiene forma fija: toma la forma de lo que lo contiene, como el agua.',
+    photo: { src: '/study-corner/photos/liquid.jpg', credit: 'Shixart1985, CC BY 2.0' },
+  },
+  gaseous: {
+    es: 'gaseoso',
+    text: 'Como el vapor de agua: no lo vemos bien y se escapa por el aire.',
+    photo: { src: '/study-corner/photos/gaseous.jpg', credit: 'PedanticNarrativeController, CC0' },
+  },
+  ice: {
+    es: 'hielo',
+    text: 'Agua sólida. El agua se convierte en hielo con el frío.',
+    photo: { src: '/study-corner/photos/ice.jpg', credit: 'Matthew.kowal, CC BY-SA 4.0' },
+  },
+  'water vapour': {
+    es: 'vapor de agua',
+    text: 'Agua en estado gaseoso. El agua se convierte en vapor con el calor.',
+    photo: { src: '/study-corner/photos/water-vapour.jpg', credit: 'Brocken Inaglory, CC BY-SA 3.0' },
+  },
+  sea: {
+    es: 'mar',
+    text: 'Mucha agua salada. Muchos seres vivos viven en él.',
+    photo: { src: '/study-corner/photos/sea.jpg', credit: 'Jakub Hałun, CC BY 4.0' },
+  },
+  ocean: {
+    es: 'océano',
+    text: 'Un mar enorme, de agua salada.',
+    photo: { src: '/study-corner/photos/ocean.jpg', credit: 'Michael Gaylard, CC BY 2.0' },
+  },
+  'salt water': {
+    es: 'agua salada',
+    text: 'El agua de los mares y océanos. No se puede beber.',
+    photo: { src: '/study-corner/photos/salt-water.jpg', credit: 'Bellina 09, CC BY-SA 4.0' },
+  },
+  'fresh water': {
+    es: 'agua dulce',
+    text: 'Agua con poca sal, la de los ríos, los lagos y bajo la tierra.',
+    photo: { src: '/study-corner/photos/lake.jpg', credit: 'Vyacheslav Argenberg, CC BY 4.0' },
+  },
+  'drinking water': {
+    es: 'agua potable',
+    text: 'Agua dulce y limpia, que podemos beber.',
+    photo: { src: '/study-corner/photos/drinking-water.jpg', credit: 'Shixart1985, CC BY 2.0' },
+  },
+  groundwater: {
+    es: 'agua subterránea',
+    text: 'El agua que hay debajo de la tierra.',
+    photo: { src: '/study-corner/photos/groundwater.jpg', credit: 'Bernard Gagnon, CC0' },
+  },
+  pole: {
+    es: 'polo',
+    text: 'Los lugares más fríos de la Tierra, cubiertos de hielo.',
+    photo: { src: '/study-corner/photos/pole.jpg', credit: 'Jason Auch, CC BY 2.0' },
+  },
+  'water cycle': {
+    es: 'ciclo del agua',
+    text: 'El agua cambia de estado y se mueve: se evapora, forma nubes, llueve y vuelve al mar.',
+    photo: { src: '/study-corner/photos/water-cycle.jpg', credit: 'Maoileann, CC BY-SA 4.0' },
+  },
+  atmosphere: {
+    es: 'atmósfera',
+    text: 'La capa de gases que rodea la Tierra.',
+    photo: { src: '/study-corner/photos/atmosphere.jpg', credit: 'Alexander Gerst, CC BY-SA 2.0' },
+  },
+  wind: { es: 'viento', text: 'Aire en movimiento.', drawing: Windy },
+  weather: { es: 'el tiempo', text: 'Cómo está la atmósfera en un sitio y un momento: si hace sol, llueve…', drawing: SunnyIntervals },
+  precipitation: {
+    es: 'precipitación',
+    text: 'El agua que cae de las nubes: lluvia, granizo o nieve.',
+    photo: { src: '/study-corner/photos/precipitation.jpg', credit: 'Shixart1985, CC BY 2.0' },
+  },
+  rain: { es: 'lluvia', text: 'Gotas de agua que caen de las nubes.', drawing: Rainy },
+  hail: {
+    es: 'granizo',
+    text: 'Bolitas de hielo que caen de las nubes.',
+    photo: { src: '/study-corner/photos/hail.jpg', credit: 'Karel Štípek, CC0' },
+  },
+  snow: { es: 'nieve', text: 'Copos de hielo blancos que caen de las nubes.', drawing: Snowy },
+  fog: { es: 'niebla', text: 'Una nube muy baja que no deja ver bien.', drawing: Foggy },
+  storm: { es: 'tormenta', text: 'Lluvia con truenos y relámpagos.', drawing: Stormy },
+  breeze: { es: 'brisa', text: 'Un viento suave.', drawing: Windy },
+  hurricane: {
+    es: 'huracán',
+    text: 'Un viento muy, muy fuerte.',
+    photo: { src: '/study-corner/photos/hurricane.jpg', credit: 'NASA Goddard Space Flight Center, CC BY 2.0' },
+  },
+  rainbow: { es: 'arcoíris', text: 'Sale cuando hay sol y lluvia a la vez.', drawing: Rainbow },
+  thermometer: {
+    es: 'termómetro',
+    text: 'Mide la temperatura del aire.',
+    photo: { src: '/study-corner/photos/thermometer.jpg', credit: 'Levin Holtkamp, CC BY-SA 4.0' },
+  },
+  'rain gauge': {
+    es: 'pluviómetro',
+    text: 'Mide cuánta lluvia cae.',
+    photo: { src: '/study-corner/photos/rain-gauge.jpg', credit: 'katorisi, CC BY 2.5' },
+  },
+  'weather vane': {
+    es: 'veleta',
+    text: 'Señala de dónde sopla el viento.',
+    photo: { src: '/study-corner/photos/weather-vane.jpg', credit: 'Bill Nicholls, CC BY-SA 2.0' },
+  },
+  pollution: {
+    es: 'contaminación',
+    text: 'Lo que ensucia el aire, el agua y la tierra.',
+    photo: { src: '/study-corner/photos/pollution.jpg', credit: 'Vasily Iakovlev, CC BY 4.0' },
+  },
+  recycle: {
+    es: 'reciclar',
+    text: 'Separar la basura para hacer cosas nuevas con ella.',
+    photo: { src: '/study-corner/photos/recycle.jpg', credit: 'Acediscovery, CC BY 4.0' },
+  },
 };
 
 // What a word means, looked up as "Physical features (natural)", "Mountain landscapes" or "A river"

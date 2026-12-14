@@ -11,7 +11,7 @@ import {
 import Compare, { signFor, sayComparison } from '../Compare';
 import { Instructions } from '../LabelMap/style';
 import {
-  Card, Picture, Body, Question, Hint, Choices, Choice, ChoiceButton, SmallSpeaker, Next,
+  Card, Picture, Body, Question, Hint, Choices, Choice, ChoiceButton, SmallSpeaker, Next, Reading,
   Tables, Table,
 } from './style';
 
@@ -47,10 +47,11 @@ export const mixed = (choices, seed) => {
 // With `draw`, only that many of the questions are played, picked at random each time (the first
 // ones on the page drawn on the server, until the browser picks). With `translations`, each answer
 // has its Spanish behind a flag. With `tables` (each a `title` and `rows` of a label and its
-// value), they stay above the questions to look at while answering: three menus to compare.
+// value), they stay above the questions to look at while answering: three menus to compare. With
+// `reading` (a `title` and its `paragraphs`), a text to read stays above them, read aloud with 🔊.
 export default function QuizGame({ exercise }) {
   const {
-    instructions, questions, keepOrder, draw, translations, tables,
+    instructions, questions, keepOrder, draw, translations, tables, reading,
   } = exercise;
   const text = useStrings();
   // An answer's Spanish, when the part gives it (`translations`, by answer), for its flag.
@@ -122,6 +123,17 @@ export default function QuizGame({ exercise }) {
   return (
     <>
       <Instructions>{instructions}</Instructions>
+      {reading && (
+        <Reading>
+          <h3>
+            {reading.title}
+            <SmallSpeaker type="button" onClick={() => speak(reading.paragraphs.join(' '), text.lang)} aria-label={text.listenTo(reading.title)}>
+              <SpeakerIcon />
+            </SmallSpeaker>
+          </h3>
+          {reading.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </Reading>
+      )}
       {tables && (
         <Tables>
           {tables.map(({ title, rows }) => (

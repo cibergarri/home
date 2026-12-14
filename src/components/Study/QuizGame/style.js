@@ -150,6 +150,27 @@ export const Next = styled.button`
 `;
 
 // Tables to look at while answering, side by side when there is room.
+/* A text to read, above the questions. */
+export const Reading = styled.section`
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 2px solid var(--s-line);
+  background: var(--s-card);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+  }
+  p {
+    margin: 0 0 8px;
+  }
+`;
+
 export const Tables = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

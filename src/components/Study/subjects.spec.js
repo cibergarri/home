@@ -41,9 +41,11 @@ describe("Julia's study pages", () => {
     expect(screen.getByRole('heading', { name: 'Social Science' })).toBeInTheDocument();
     expect(screen.getByText('Unit 1')).toBeInTheDocument();
     expect(screen.getByText('Unit 2')).toBeInTheDocument();
-    expect(screen.getAllByText('7 exercises')).toHaveLength(2); // units 1 and 2
+    expect(screen.getAllByText('7 exercises')).toHaveLength(3); // units 1, 2 and 3
     expect(hrefs()).toContain('/study-corner/social-science/unit-1');
     expect(hrefs()).toContain('/study-corner/social-science/unit-2');
+    expect(hrefs()).toContain('/study-corner/social-science/unit-3');
+    expect(hrefs()).not.toContain('/study-corner/social-science/unit-4'); // hidden for now
   });
 
   it('lists the exercises of a unit, with a way back to the subject', async () => {
@@ -72,6 +74,10 @@ describe("Julia's study pages", () => {
       { subject: 'social-science', unit: 'unit-1', exercise: 'physical-and-human-features' },
       ...['villages-and-cities', 'living-together', 'road-safety', 'local-council', 'street-map', 'review', 'diagrams']
         .map(exercise => ({ subject: 'social-science', unit: 'unit-2', exercise })),
+      ...['jobs-in-nature', 'jobs-in-manufacturing', 'jobs-in-services', 'shops', 'great-jobs', 'review', 'diagrams']
+        .map(exercise => ({ subject: 'social-science', unit: 'unit-3', exercise })),
+      ...['water', 'water-in-nature', 'water-cycle', 'air', 'weather', 'forecast', 'take-action', 'review', 'diagrams']
+        .map(exercise => ({ subject: 'social-science', unit: 'unit-4', exercise })),
       ...[
         ['bienvenida', ['empezamos', 'numeros', 'repaso']],
         ['tema-1', ['numeros-de-dos-cifras', 'comparar', 'aproximar', 'sumar', 'restar', 'problemas', 'tabla-cien', 'tablas', 'con-las-manos', 'repaso']],
