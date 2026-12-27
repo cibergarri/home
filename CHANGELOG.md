@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.46.1](https://github.com/cibergarri/home/compare/v1.46.0...v1.46.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** override tmp and refresh the lockfile to patch audit findings ([5f69271](https://github.com/cibergarri/home/commit/5f69271e28af54805c9c9e6a847a766f43b502a5))
+
 # [1.46.0](https://github.com/cibergarri/home/compare/v1.45.0...v1.46.0) (2026-12-14)
 
 
