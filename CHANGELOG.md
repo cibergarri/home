@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.47.0](https://github.com/cibergarri/home/compare/v1.46.1...v1.47.0) (2026-12-31)
+
+
+### Features
+
+* **study-corner:** show tema 4 of Mates and Lengua ([f4a3e8d](https://github.com/cibergarri/home/commit/f4a3e8d9ea544e819fdc6b189a3d11c050c5cdc3))
+
 ## [1.46.1](https://github.com/cibergarri/home/compare/v1.46.0...v1.46.1) (2026-12-27)
 
 
