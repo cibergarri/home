@@ -163,26 +163,36 @@ describe("Julia's study pages", () => {
     Object.entries(HIDDEN_UNITS).forEach(([subject, units]) => {
       units.forEach(unit => expect(`${subject}/${findUnit(findSubject(subject), unit)?.hidden}`).toBe(`${subject}/true`));
     });
-    expect(generateStaticParams()).toContainEqual({ subject: 'mates', unit: 'tema-4', exercise: 'barras' });
+    expect(generateStaticParams()).toContainEqual({ subject: 'english', unit: 'unit-4', exercise: 'hair' });
+    renderWithProviders(await SubjectPage({ params: params({ subject: 'english' }) }));
+    expect(hrefs()).toContain('/study-corner/english/unit-3');
+    expect(hrefs()).not.toContain('/study-corner/english/unit-4');
+  });
+
+  it('lists Mates and Lengua up to tema 4', async () => {
     renderWithProviders(await SubjectPage({ params: params({ subject: 'mates' }) }));
-    expect(hrefs()).toContain('/study-corner/mates/tema-3');
-    expect(hrefs()).not.toContain('/study-corner/mates/tema-4');
+    expect(hrefs()).toContain('/study-corner/mates/tema-4');
+    expect(hrefs()).not.toContain('/study-corner/mates/tema-5');
+    cleanup();
+    renderWithProviders(await SubjectPage({ params: params({ subject: 'lengua' }) }));
+    expect(hrefs()).toContain('/study-corner/lengua/tema-4');
+    expect(hrefs()).not.toContain('/study-corner/lengua/tema-5');
   });
 
   it('lists the hidden units too after ?all, and remembers it until ?all=0', async () => {
-    window.history.replaceState(null, '', '/study-corner/mates?all');
-    renderWithProviders(await SubjectPage({ params: params({ subject: 'mates' }) }));
-    expect(await screen.findByRole('link', { name: /Tema 9/ })).toHaveAttribute('href', '/study-corner/mates/tema-9');
+    window.history.replaceState(null, '', '/study-corner/english?all');
+    renderWithProviders(await SubjectPage({ params: params({ subject: 'english' }) }));
+    expect(await screen.findByRole('link', { name: /Unit 6/ })).toHaveAttribute('href', '/study-corner/english/unit-6');
     cleanup();
 
-    window.history.replaceState(null, '', '/study-corner/lengua');
-    renderWithProviders(await SubjectPage({ params: params({ subject: 'lengua' }) }));
-    expect(await screen.findByRole('link', { name: /Tema 9/ })).toBeInTheDocument();
+    window.history.replaceState(null, '', '/study-corner/social-science');
+    renderWithProviders(await SubjectPage({ params: params({ subject: 'social-science' }) }));
+    expect(await screen.findByRole('link', { name: /Unit 4/ })).toBeInTheDocument();
     cleanup();
 
-    window.history.replaceState(null, '', '/study-corner/lengua?all=0');
-    renderWithProviders(await SubjectPage({ params: params({ subject: 'lengua' }) }));
-    expect(hrefs()).not.toContain('/study-corner/lengua/tema-9');
+    window.history.replaceState(null, '', '/study-corner/social-science?all=0');
+    renderWithProviders(await SubjectPage({ params: params({ subject: 'social-science' }) }));
+    expect(hrefs()).not.toContain('/study-corner/social-science/unit-4');
     window.history.replaceState(null, '', '/');
   });
 });
